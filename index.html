@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dhira — Privacy Policy</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.7;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: #fafafa;
+        }
+        h1 { font-size: 28px; margin-bottom: 8px; color: #1a1a2e; }
+        h2 { font-size: 20px; margin-top: 32px; margin-bottom: 12px; color: #1a1a2e; }
+        h3 { font-size: 17px; margin-top: 20px; margin-bottom: 8px; color: #1a1a2e; }
+        p { margin-bottom: 16px; }
+        .subtitle { color: #666; margin-bottom: 32px; font-size: 14px; }
+        ul { margin-left: 20px; margin-bottom: 16px; }
+        li { margin-bottom: 8px; }
+        .highlight { background: #fff3e0; padding: 16px; border-radius: 8px; border-left: 4px solid #ff6f00; margin: 20px 0; }
+        .warning { background: #fce4ec; padding: 16px; border-radius: 8px; border-left: 4px solid #c62828; margin: 20px 0; }
+        a { color: #1a237e; }
+        .footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid #ddd; font-size: 13px; color: #999; }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+        th, td { text-align: left; padding: 10px 12px; border: 1px solid #ddd; font-size: 14px; }
+        th { background: #f5f5f5; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <h1>Privacy Policy</h1>
+    <p class="subtitle">Dhira — Wisdom for Real Life | Last updated: February 10, 2026</p>
+
+    <div class="highlight">
+        <strong>Summary:</strong> Dhira stores your data locally on your device by default. When you use AI sage chat, your messages and context are sent to third-party AI providers (Google Gemini and Groq). If you sign in with Google and use cloud backup, your data is stored in Firebase. We do not run analytics, ads, or tracking. This policy describes exactly what data is collected, how it is used, and your rights over it.
+    </div>
+
+    <h2>1. Information We Collect</h2>
+
+    <h3>1a. Data stored locally on your device (AsyncStorage)</h3>
+    <p>The following data is stored on your device using AsyncStorage and never leaves your device unless you explicitly use AI chat or cloud backup:</p>
+    <ul>
+        <li>Onboarding status and age group selection</li>
+        <li>Guna type (quiz results)</li>
+        <li>Saved wisdom cards</li>
+        <li>Journal entries (text you write)</li>
+        <li>Chat history with each sage (up to 50 messages per sage, 6 sages)</li>
+        <li>Active challenges and completion progress</li>
+        <li>Daily quest completion</li>
+        <li>Insight points (XP) and usage stats (streak, stories read, conversations count, etc.)</li>
+        <li>User memory (see section 1b below)</li>
+        <li>Conversation metadata (last message timestamps per sage)</li>
+        <li>Privacy consent flag</li>
+    </ul>
+
+    <h3>1b. Memory extraction from your messages</h3>
+    <p>Dhira extracts and stores the following personal details from your chat messages using local pattern matching on your device:</p>
+    <ul>
+        <li><strong>Your name</strong> (if you mention it in conversation)</li>
+        <li><strong>Your age</strong> (if you mention it)</li>
+        <li><strong>Emotional topics</strong> you discuss (e.g., anxiety, relationships, career stress)</li>
+        <li><strong>Key personal facts</strong> you share (e.g., "I'm a college student," "my parents are divorced")</li>
+        <li>First and last interaction timestamps</li>
+    </ul>
+    <p>This memory is used to personalize sage conversations so they feel more natural and context-aware. This data is stored locally and is also sent to AI providers as context when you use AI chat (see section 2).</p>
+
+    <h3>1c. Google Sign-In (optional)</h3>
+    <p>If you choose to sign in with Google, we collect:</p>
+    <ul>
+        <li>Your Google email address</li>
+        <li>Your display name</li>
+        <li>Your Google profile photo URL</li>
+        <li>A unique Firebase user ID (UID)</li>
+    </ul>
+    <p>Sign-in is entirely optional. The app works fully without it. Sign-in is only needed for cloud backup.</p>
+
+    <h3>1d. Age group</h3>
+    <p>During onboarding, you select an age group (e.g., under 15, 15-24, 25-39, 40-59, 60+). This is stored locally and sent as context to AI providers to adjust the tone and language of sage responses.</p>
+
+    <h2>2. Data Sent to Third-Party AI Providers</h2>
+
+    <p>When you chat with a sage, the following data is sent to AI providers to generate responses:</p>
+    <ul>
+        <li>Your current message</li>
+        <li>Up to the last 20 messages of conversation history (both your messages and sage responses)</li>
+        <li>User memory context: your name, age, emotional topics, and personal facts (if any have been extracted)</li>
+        <li>Your age group selection</li>
+        <li>A system prompt defining the sage's personality</li>
+    </ul>
+
+    <p>We use two AI providers in a fallback chain:</p>
+    <table>
+        <tr>
+            <th>Provider</th>
+            <th>Model</th>
+            <th>Role</th>
+            <th>Privacy Policy</th>
+        </tr>
+        <tr>
+            <td>Google Gemini</td>
+            <td>Gemini 2.5 Flash-Lite</td>
+            <td>Primary</td>
+            <td><a href="https://ai.google.dev/gemini-api/terms" target="_blank">Google API Terms</a></td>
+        </tr>
+        <tr>
+            <td>Groq</td>
+            <td>Llama 3.1 8B Instant</td>
+            <td>Fallback</td>
+            <td><a href="https://groq.com/privacy-policy/" target="_blank">Groq Privacy Policy</a></td>
+        </tr>
+    </table>
+
+    <div class="warning">
+        <strong>Important:</strong> Dhira uses free-tier API access from these providers. Free-tier APIs may have different data retention and usage policies than paid tiers. Google and Groq may process, log, or use your data according to their own policies, which we do not control. We encourage you to review their policies directly.
+    </div>
+
+    <p>All API calls are made over encrypted HTTPS connections. We do not operate any backend server. API calls go directly from your device to the AI provider.</p>
+
+    <h2>3. Cloud Backup (Optional)</h2>
+
+    <p>If you sign in with Google and explicitly tap "Backup Now," all of your local AsyncStorage data is uploaded to Google Firebase Firestore. This includes:</p>
+    <ul>
+        <li>All chat histories (up to 50 messages per sage)</li>
+        <li>Journal entries</li>
+        <li>User memory (name, age, topics, key facts)</li>
+        <li>Quiz results, stats, challenges, quests, points</li>
+        <li>Age group, onboarding status, privacy consent flag</li>
+        <li>Conversation metadata</li>
+    </ul>
+    <p>Cloud backup is never automatic. It only happens when you explicitly trigger it. Your data is stored under your Firebase UID in Firestore. A separate user profile document stores your email and display name.</p>
+    <p>Firebase Firestore is governed by <a href="https://firebase.google.com/support/privacy" target="_blank">Google Firebase Privacy Policy</a>.</p>
+
+    <h2>4. Crisis Detection</h2>
+    <p>Dhira includes a local crisis detection feature that checks messages for signs of severe distress or self-harm. This detection runs entirely on your device using pattern matching. Crisis-flagged content is never sent to any server or third party. If detected, the app displays helpline numbers and safety resources locally.</p>
+
+    <h2>5. Voice Input</h2>
+    <p>Dhira supports voice input using Android's built-in speech recognition. Depending on your device and settings, Android may use Google's cloud-based speech recognition services to transcribe your voice. This is handled by the Android operating system, not by Dhira. We do not record, store, or transmit audio data. See <a href="https://policies.google.com/privacy" target="_blank">Google's Privacy Policy</a> for details on Android speech recognition.</p>
+
+    <h2>6. What We Do NOT Do</h2>
+    <ul>
+        <li>We do not run any analytics or tracking tools</li>
+        <li>We do not display advertisements</li>
+        <li>We do not use crash reporting services</li>
+        <li>We do not sell, share, or monetize your data</li>
+        <li>We do not operate any backend server or database (aside from Firebase Firestore for optional cloud backup)</li>
+        <li>We do not use cookies or browser fingerprinting</li>
+        <li>We do not create advertising profiles or share data with data brokers</li>
+    </ul>
+
+    <h2>7. Children and Minors</h2>
+    <div class="warning">
+        <strong>Honest disclosure:</strong> Dhira allows users of all ages, including those under 18. The app collects an age group during onboarding (including "under 15"). However, Dhira does <strong>not</strong> currently implement age verification or parental/guardian consent mechanisms as may be required under applicable laws such as India's Digital Personal Data Protection (DPDP) Act, 2023. We are working to address this. Parents and guardians should be aware that minors using this app may share personal information through AI chat that is transmitted to third-party AI providers as described in section 2.
+    </div>
+
+    <h2>8. Data Security</h2>
+    <ul>
+        <li>All network communication uses TLS/HTTPS encryption</li>
+        <li>Local data is stored in AsyncStorage within your app's sandboxed storage</li>
+        <li>Cloud backup data is stored in Firebase Firestore with Firebase Authentication access controls</li>
+        <li>API keys are stored in the app's environment configuration</li>
+    </ul>
+    <p>No system is perfectly secure. While we take reasonable steps to protect your data, we cannot guarantee absolute security.</p>
+
+    <h2>9. Your Rights and Data Deletion</h2>
+    <p>You have the following rights over your data:</p>
+
+    <h3>Delete all local data</h3>
+    <p>Go to Profile in the app and tap "Clear All Local Data." This erases all locally stored data including chat history, journal entries, user memory, stats, and progress. You can also clear the app's storage from your phone's Settings, or uninstall the app.</p>
+
+    <h3>Delete your account and cloud data</h3>
+    <p>If you are signed in, go to Profile and tap "Delete Account & All Data." This will:</p>
+    <ul>
+        <li>Delete your cloud backup from Firebase Firestore</li>
+        <li>Delete your user profile from Firebase Firestore</li>
+        <li>Delete your Firebase Authentication account</li>
+        <li>Clear all local data from your device</li>
+    </ul>
+
+    <h3>Data sent to AI providers</h3>
+    <p>Messages already sent to Google Gemini and Groq are subject to their respective data retention policies. We do not have the ability to delete data from their systems. Please refer to their privacy policies for information on how to request deletion.</p>
+
+    <h3>Access your data</h3>
+    <p>All your local data is visible within the app: journal entries, chat history, stats, and user memory. If you need a copy of your cloud backup data, contact us at the email below.</p>
+
+    <h2>10. Legal Basis and Applicable Law</h2>
+    <p>Dhira is developed in India. We acknowledge the applicability of India's Digital Personal Data Protection (DPDP) Act, 2023, and related rules. Under the DPDP Act:</p>
+    <ul>
+        <li>We process your data based on your consent (provided during onboarding)</li>
+        <li>You have the right to access, correct, and erase your personal data</li>
+        <li>You have the right to nominate another person to exercise your data rights</li>
+        <li>You may withdraw consent at any time by deleting your data as described in section 9</li>
+    </ul>
+
+    <h2>11. Changes to This Policy</h2>
+    <p>If we update this privacy policy, we will post the new version at this URL and update the "Last updated" date. For significant changes, we will notify users through an in-app notice. We will never begin collecting new categories of personal data without clearly informing you and obtaining consent where required.</p>
+
+    <h2>12. Grievance Redressal</h2>
+    <p>If you have any concerns, complaints, or grievances regarding your personal data or this privacy policy, please contact our Grievance Officer:</p>
+    <p><strong>Email:</strong> <a href="mailto:kullakarni@gmail.com">kullakarni@gmail.com</a></p>
+    <p>We will acknowledge your grievance within 48 hours and aim to resolve it within 30 days.</p>
+
+    <h2>13. Contact</h2>
+    <p>For any questions about this privacy policy or the app's data practices, contact us at:</p>
+    <p><strong>Email:</strong> <a href="mailto:kullakarni@gmail.com">kullakarni@gmail.com</a></p>
+
+    <div class="footer">
+        <p>&copy; 2026 Dhira.</p>
+    </div>
+</body>
+</html>
